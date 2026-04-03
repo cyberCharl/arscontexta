@@ -9,6 +9,14 @@ allowed-tools: Read, Grep, Glob, Bash, mcp__qmd__vector_search
 argument-hint: "[optional: 'quick', 'full', or 'three-space']"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure domain-specific behavior:
@@ -22,7 +30,7 @@ Read these files to configure domain-specific behavior:
 
 2. **`ops/config.yaml`** — processing depth, thresholds
 
-3. **Three-space reference** — `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` for boundary rules (load only for full and three-space modes)
+3. **Three-space reference** — `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` for boundary rules (load only for full and three-space modes)
 
 4. **Templates** — read template files to understand required schema fields for validation
 
@@ -94,7 +102,7 @@ done
 - `description` field is non-empty (not just present)
 - `topics` field contains at least one wiki link
 
-**If `validate-kernel.sh` exists** in `${CLAUDE_PLUGIN_ROOT}/reference/`, run it and include results.
+**If `validate-kernel.sh` exists** in `${ARSCONTEXTA_ROOT}/reference/`, run it and include results.
 
 **Thresholds:**
 
@@ -245,7 +253,7 @@ For each {vocabulary.note}:
 
 **What it checks:** Content respects the boundaries between self/, {vocabulary.notes}/, and ops/. Each space has a purpose — conflating them degrades search quality, navigation, and trust.
 
-**Before running this check:** Read `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` for the full boundary specification.
+**Before running this check:** Read `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` for the full boundary specification.
 
 **Six conflation patterns to detect:**
 

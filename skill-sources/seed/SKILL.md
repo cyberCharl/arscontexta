@@ -10,6 +10,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 argument-hint: "[file] — path to source file to seed for processing"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## EXECUTE NOW
 
 **Target: $ARGUMENTS**
@@ -264,9 +272,9 @@ ops/queue/article.md                               <- task file created
 
 **Living doc (outside {DOMAIN:inbox}):**
 ```
-CLAUDE.md -> stays as CLAUDE.md (no move)
+domain.md -> stays as domain.md (no move)
 ops/queue/archive/2026-01-30-claude-md/           <- folder still created
-ops/queue/claude-md.md                             <- task file created
+ops/queue/domain-md.md                             <- task file created
 ```
 
 When /archive-batch runs later, it moves task files into the existing archive folder and generates a summary.

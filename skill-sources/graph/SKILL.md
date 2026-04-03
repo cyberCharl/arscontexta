@@ -10,6 +10,14 @@ allowed-tools: Read, Grep, Glob, Bash
 argument-hint: "[operation] [target] — operations: health, triangles, bridges, clusters, hubs, siblings, forward, backward, query"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure domain-specific behavior:

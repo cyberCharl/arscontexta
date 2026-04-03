@@ -9,6 +9,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Task
 argument-hint: "N [--parallel] [--batch id] [--type extract] [--dry-run] — N = number of tasks to process"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## EXECUTE NOW
 
 **Target: $ARGUMENTS**

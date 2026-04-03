@@ -7,6 +7,14 @@ version: "1.0"
 generated_from: "arscontexta-v1.6"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## EXECUTE NOW
 
 **Target: $ARGUMENTS**
@@ -75,7 +83,7 @@ If domain name equals universal name, show just the name:
 
 ## Step 4: Discover Commands
 
-Scan `${CLAUDE_PLUGIN_ROOT}/skills/` dynamically:
+Scan `${ARSCONTEXTA_ROOT}/skills/` and `${ARSCONTEXTA_ROOT}/skill-sources/` dynamically:
 - Subdirectories containing `SKILL.md` (e.g., `reduce/SKILL.md`)
 
 Extract `name:` and `description:` from each frontmatter. Do NOT hardcode the command list.

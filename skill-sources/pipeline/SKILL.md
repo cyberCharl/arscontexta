@@ -10,6 +10,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Task
 argument-hint: "[file] — path to source file to process end-to-end"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## EXECUTE NOW
 
 **Target: $ARGUMENTS**

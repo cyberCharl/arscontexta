@@ -10,23 +10,31 @@ allowed-tools: Read, Grep, Glob, mcp__qmd__search, mcp__qmd__vector_search, mcp_
 argument-hint: "[use case description and constraints] — describe what you want to build"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure recommendation behavior:
 
-1. **`${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md`** — tradition and use-case presets
+1. **`${ARSCONTEXTA_ROOT}/reference/tradition-presets.md`** — tradition and use-case presets
    - Pre-validated coherence points in the 8-dimension space
    - Starting points for customization, not final answers
 
-2. **`${CLAUDE_PLUGIN_ROOT}/reference/methodology.md`** — universal methodology principles
+2. **`${ARSCONTEXTA_ROOT}/reference/methodology.md`** — universal methodology principles
 
-3. **`${CLAUDE_PLUGIN_ROOT}/reference/components.md`** — component blueprints (what can be toggled)
+3. **`${ARSCONTEXTA_ROOT}/reference/components.md`** — component blueprints (what can be toggled)
 
-4. **`${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md`** — maps each dimension position to supporting research claims
+4. **`${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md`** — maps each dimension position to supporting research claims
 
-5. **`${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md`** — hard blocks, soft warns, cascade effects between dimensions
+5. **`${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md`** — hard blocks, soft warns, cascade effects between dimensions
 
-6. **`${CLAUDE_PLUGIN_ROOT}/reference/claim-map.md`** — topic navigation for the research graph
+6. **`${ARSCONTEXTA_ROOT}/reference/claim-map.md`** — topic navigation for the research graph
 
 If any reference file is missing, note the gap but continue with available information. The recommendation degrades gracefully — fewer citations, same structure.
 
@@ -121,7 +129,7 @@ These assumptions affect the recommendation. Correct any that don't match.
 
 ### 2a. Read Presets
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md`. This file contains:
+Read `${ARSCONTEXTA_ROOT}/reference/tradition-presets.md`. This file contains:
 - **Tradition presets** — Zettelkasten, PARA, Evergreen, Cornell, etc.
 - **Use-case presets** — research, creative writing, engineering, therapy, etc.
 
@@ -165,7 +173,7 @@ Starting from [Preset A] and adjusting [specific dimensions] toward [Preset B].
 
 ### 3a. Topic-Based Search
 
-Use `${CLAUDE_PLUGIN_ROOT}/reference/claim-map.md` to identify which research topics apply to the user's use case. Read the claim map and identify relevant topic clusters.
+Use `${ARSCONTEXTA_ROOT}/reference/claim-map.md` to identify which research topics apply to the user's use case. Read the claim map and identify relevant topic clusters.
 
 ### 3b. Semantic Search
 
@@ -198,7 +206,7 @@ Collect 5-15 relevant claims. You won't cite all of them — but you need a pool
 
 ### 4a. Read Dimension-Claim Map
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md`. This maps each dimension position to the research claims that support it.
+Read `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md`. This maps each dimension position to the research claims that support it.
 
 ### 4b. Determine Each Position
 
@@ -266,7 +274,7 @@ For each dimension, assign confidence based on signal strength:
 
 ### 5a. Read Constraints
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md`.
+Read `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md`.
 
 ### 5b. Check for Hard Blocks
 
@@ -426,7 +434,7 @@ Granularity → atomic (high confidence):
 
 When invoked with `--compare [A] [B]`:
 
-1. Read both presets from `${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md`
+1. Read both presets from `${ARSCONTEXTA_ROOT}/reference/tradition-presets.md`
 2. Present a side-by-side comparison:
 
 ```

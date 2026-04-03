@@ -9,6 +9,14 @@ allowed-tools: Read, Grep, Glob, mcp__qmd__search, mcp__qmd__vector_search, mcp_
 argument-hint: "[question about knowledge systems or methodology]"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## EXECUTE NOW
 
 **Question: $ARGUMENTS**
@@ -34,7 +42,7 @@ The plugin's knowledge base has three distinct parts, each serving a different f
 
 ### Tier 1: Research Graph (WHY)
 
-**Location:** `${CLAUDE_PLUGIN_ROOT}/methodology/` — filter by `kind: research`
+**Location:** `${ARSCONTEXTA_ROOT}/methodology/` — filter by `kind: research`
 **Content:** 213 interconnected research claims grounded in cognitive science, knowledge system theory, and agent cognition research.
 **Use for:** Questions about principles, trade-offs, why things work, theoretical foundations.
 
@@ -50,7 +58,7 @@ The plugin's knowledge base has three distinct parts, each serving a different f
 
 ### Tier 2: Guidance Docs (HOW)
 
-**Location:** `${CLAUDE_PLUGIN_ROOT}/methodology/` — filter by `kind: guidance`
+**Location:** `${ARSCONTEXTA_ROOT}/methodology/` — filter by `kind: guidance`
 **Content:** 9 operational documents covering procedures, workflows, and implementation rationale.
 **Use for:** Questions about how to do things, operational best practices, workflow mechanics.
 
@@ -69,7 +77,7 @@ The plugin's knowledge base has three distinct parts, each serving a different f
 
 ### Tier 3: Domain Examples (WHAT IT LOOKS LIKE)
 
-**Location:** `${CLAUDE_PLUGIN_ROOT}/methodology/` — filter by `kind: example`
+**Location:** `${ARSCONTEXTA_ROOT}/methodology/` — filter by `kind: example`
 **Content:** 12 domain-specific compositions showing what generated vaults look like in practice.
 **Use for:** Questions about how to apply methodology to specific domains, inspiration for novel domain mapping.
 
@@ -80,11 +88,11 @@ The plugin's knowledge base has three distinct parts, each serving a different f
 - Creative vaults (worldbuilding, character tracking)
 - Engineering, legal, trading, student learning, relationships
 
-**Search strategy:** Use `mcp__qmd__vector_search` across the `methodology` collection for semantic domain matching. To list all examples: `rg '^kind: example' ${CLAUDE_PLUGIN_ROOT}/methodology/`.
+**Search strategy:** Use `mcp__qmd__vector_search` across the `methodology` collection for semantic domain matching. To list all examples: `rg '^kind: example' ${ARSCONTEXTA_ROOT}/methodology/`.
 
 ### Reference Documents (structured derivation context)
 
-**Location:** `${CLAUDE_PLUGIN_ROOT}/reference/`
+**Location:** `${ARSCONTEXTA_ROOT}/reference/`
 **Content:** Structured reference documents supporting derivation and system architecture.
 **Use for:** Deep dives into specific architectural topics, cross-referencing dimension positions, understanding interaction constraints.
 
@@ -157,7 +165,7 @@ Question: "How should I handle therapy session notes that are very long?"
 
 ### Step 1: Route to Claim-Map
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/claim-map.md` first. This is the routing index — it shows which topic areas are relevant to the user's question and which claims to start with. Do NOT skip this step and search blindly.
+Read `${ARSCONTEXTA_ROOT}/reference/claim-map.md` first. This is the routing index — it shows which topic areas are relevant to the user's question and which claims to start with. Do NOT skip this step and search blindly.
 
 ### Step 2: Search the Appropriate Tier
 
@@ -182,7 +190,7 @@ Use semantic search to find the most relevant domain examples even if the exact 
 **Fallback chain for qmd lookups:**
 - MCP tools (`mcp__qmd__deep_search`, `mcp__qmd__vector_search`, `mcp__qmd__search`)
 - qmd CLI (`qmd query`, `qmd vsearch`, `qmd search`)
-- direct file reads/grep on `${CLAUDE_PLUGIN_ROOT}/methodology/` and `${CLAUDE_PLUGIN_ROOT}/reference/`
+- direct file reads/grep on `${ARSCONTEXTA_ROOT}/methodology/` and `${ARSCONTEXTA_ROOT}/reference/`
 
 **For Reference documents:**
 Read specific reference documents based on the topic. The claim-map will indicate which reference docs are relevant. Load the 2-4 most relevant — not all of them.
@@ -201,9 +209,9 @@ Do NOT skim search results. For the top 3-7 results:
 If the question involves the user's specific system:
 
 1. **Read derivation** — `ops/derivation.md` contains their dimension positions, vocabulary, constraints, and the reasoning behind every configuration choice
-2. **Apply vocabulary** — use `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` to translate universal terms into their domain language. Answer about "reflections" not "claims" if they are running a therapy system
-3. **Check constraints** — reference `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` to see if their configuration creates specific pressures relevant to the question
-4. **Cite dimension-specific research** — use `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md` to ground answers in the specific claims that inform their configuration
+2. **Apply vocabulary** — use `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` to translate universal terms into their domain language. Answer about "reflections" not "claims" if they are running a therapy system
+3. **Check constraints** — reference `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` to see if their configuration creates specific pressures relevant to the question
+4. **Cite dimension-specific research** — use `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md` to ground answers in the specific claims that inform their configuration
 
 ### Step 5: Check Local Methodology
 
@@ -371,7 +379,7 @@ Check for `ops/derivation.md` to understand:
 
 ### Step 2: Apply Domain Vocabulary
 
-Use `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` to translate universal terms into their domain language. This is not cosmetic — it is about making the answer *native* to their system.
+Use `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` to translate universal terms into their domain language. This is not cosmetic — it is about making the answer *native* to their system.
 
 | Universal Term | Therapy Domain | PM Domain | Research Domain |
 |---------------|---------------|-----------|-----------------|
@@ -383,11 +391,11 @@ Use `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` to translate univ
 
 ### Step 3: Check Interaction Constraints
 
-Reference `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` to understand whether their configuration creates specific pressures relevant to the question. Some dimension combinations create tensions that affect the answer:
+Reference `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` to understand whether their configuration creates specific pressures relevant to the question. Some dimension combinations create tensions that affect the answer:
 - High granularity + flat organization = needs strong semantic search
 - Permissive selectivity + deep processing = high volume, slower throughput
 - Self space enabled + warm personality = rich identity layer
 
 ### Step 4: Cite Dimension-Specific Research
 
-Use `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md` to ground answers in the specific claims that inform their configuration choices. This makes the answer traceable: "Your system does X because claim Y supports it for your configuration."
+Use `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md` to ground answers in the specific claims that inform their configuration choices. This makes the answer traceable: "Your system does X because claim Y supports it for your configuration."

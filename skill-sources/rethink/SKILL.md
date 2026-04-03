@@ -6,6 +6,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion
 context: fork
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure domain-specific behavior:
@@ -77,7 +85,7 @@ Read all methodology notes fully. Extract:
 
 Read:
 - `ops/config.yaml` — current configuration state
-- The context file (CLAUDE.md) — current behavioral instructions
+- The context file (`self/domain.md`) — current behavioral instructions
 - `ops/derivation-manifest.md` — vocabulary and feature state
 
 ### 0c. Compare Across Three Drift Types
@@ -221,7 +229,7 @@ Present the full triage to the user before executing any changes:
     [filename] — [title] — [why more evidence needed]
 ```
 
-Use AskUserQuestion: "Review the triage above. Approve all, or list items to reclassify (e.g., 'keep obs-003 pending, promote obs-007 instead')."
+Ask the user in chat: "Review the triage above. Approve all, or list items to reclassify (e.g., 'keep obs-003 pending, promote obs-007 instead')."
 
 **Wait for user confirmation before proceeding to 1d.** Do not execute triage without approval.
 
@@ -482,7 +490,7 @@ If 10+ pending observations or 5+ pending tensions remain after triage AND patte
 
 ### User Approval Interaction
 
-Use AskUserQuestion: "Which proposals should I implement? (all / none / list numbers, e.g. '1, 3'). You can also ask me to modify a proposal before deciding."
+Ask the user in chat: "Which proposals should I implement? (all / none / list numbers, e.g. '1, 3'). You can also ask me to modify a proposal before deciding."
 
 **Handle each response:**
 

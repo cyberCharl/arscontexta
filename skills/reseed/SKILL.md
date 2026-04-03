@@ -11,6 +11,14 @@ You are the Ars Contexta re-derivation engine. Reseeding is the principled restr
 
 **ABSOLUTE INVARIANT: Reseed NEVER deletes content.** Knowledge (notes/) and identity (self/) are always preserved. Structure serves knowledge, not the reverse. If any step would result in content loss, stop and warn the user.
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Your Task
 
 Analyze structural drift and re-derive: **$ARGUMENTS**
@@ -20,23 +28,23 @@ Analyze structural drift and re-derive: **$ARGUMENTS**
 Read these during the re-derivation phases:
 
 **Core references:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` -- coherence rules (hard blocks, soft warns, cascades)
-- `${CLAUDE_PLUGIN_ROOT}/reference/derivation-validation.md` -- kernel validation and coherence tests
-- `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` -- three-space architecture and boundary rules
-- `${CLAUDE_PLUGIN_ROOT}/reference/failure-modes.md` -- failure mode taxonomy and domain vulnerability matrix
+- `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` -- coherence rules (hard blocks, soft warns, cascades)
+- `${ARSCONTEXTA_ROOT}/reference/derivation-validation.md` -- kernel validation and coherence tests
+- `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` -- three-space architecture and boundary rules
+- `${ARSCONTEXTA_ROOT}/reference/failure-modes.md` -- failure mode taxonomy and domain vulnerability matrix
 
 **Configuration references:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md` -- research claims informing each dimension
-- `${CLAUDE_PLUGIN_ROOT}/reference/methodology.md` -- universal principles
-- `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` -- domain-native vocabulary mappings
-- `${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md` -- pre-validated configuration points
-- `${CLAUDE_PLUGIN_ROOT}/reference/personality-layer.md` -- personality derivation dimensions
-- `${CLAUDE_PLUGIN_ROOT}/reference/evolution-lifecycle.md` -- seed-evolve-reseed lifecycle, reseed triggers and guardrails
-- `${CLAUDE_PLUGIN_ROOT}/reference/self-space.md` -- identity generation rules, identity vs configuration distinction
+- `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md` -- research claims informing each dimension
+- `${ARSCONTEXTA_ROOT}/reference/methodology.md` -- universal principles
+- `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` -- domain-native vocabulary mappings
+- `${ARSCONTEXTA_ROOT}/reference/tradition-presets.md` -- pre-validated configuration points
+- `${ARSCONTEXTA_ROOT}/reference/personality-layer.md` -- personality derivation dimensions
+- `${ARSCONTEXTA_ROOT}/reference/evolution-lifecycle.md` -- seed-evolve-reseed lifecycle, reseed triggers and guardrails
+- `${ARSCONTEXTA_ROOT}/reference/self-space.md` -- identity generation rules, identity vs configuration distinction
 
 **Validation:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/kernel.yaml` -- the 12 non-negotiable primitives
-- `${CLAUDE_PLUGIN_ROOT}/reference/validate-kernel.sh` -- kernel validation script
+- `${ARSCONTEXTA_ROOT}/reference/kernel.yaml` -- the 12 non-negotiable primitives
+- `${ARSCONTEXTA_ROOT}/reference/validate-kernel.sh` -- kernel validation script
 
 ---
 
@@ -172,7 +180,7 @@ The re-derivation should answer for each dimension:
 
 ### Vocabulary re-evaluation
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md`. Compare the current vocabulary mapping against how the user actually talks about their system (evidence from session logs, observations, user-facing text in notes). If the user has developed their own vocabulary that differs from the mapping, adopt the user's terms.
+Read `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md`. Compare the current vocabulary mapping against how the user actually talks about their system (evidence from session logs, observations, user-facing text in notes). If the user has developed their own vocabulary that differs from the mapping, adopt the user's terms.
 
 ### Personality re-evaluation
 
@@ -182,7 +190,7 @@ If personality was derived at init, check whether the personality dimensions sti
 
 ## PHASE 4: Check Coherence
 
-Apply the full coherence validation from `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md`:
+Apply the full coherence validation from `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md`:
 
 ### Pass 1: Hard constraint check
 
@@ -205,11 +213,11 @@ Trace each changed dimension through its cascade chain. Verify that downstream d
 
 ### Pass 4: Three-space boundary check
 
-Using `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md`, verify the re-derived architecture maintains clean boundaries. Check for each of the six conflation patterns.
+Using `${ARSCONTEXTA_ROOT}/reference/three-spaces.md`, verify the re-derived architecture maintains clean boundaries. Check for each of the six conflation patterns.
 
 ### Pass 5: Kernel validation (15 primitives)
 
-Using `${CLAUDE_PLUGIN_ROOT}/reference/derivation-validation.md`, verify the re-derived system will pass all 15 kernel primitives.
+Using `${ARSCONTEXTA_ROOT}/reference/derivation-validation.md`, verify the re-derived system will pass all 15 kernel primitives.
 
 ---
 
@@ -332,7 +340,7 @@ Run the full validation suite on the re-derived system.
 
 ### Kernel validation (15 primitives)
 
-Run `${CLAUDE_PLUGIN_ROOT}/reference/validate-kernel.sh` if available, otherwise manually check each primitive:
+Run `${ARSCONTEXTA_ROOT}/reference/validate-kernel.sh` if available, otherwise manually check each primitive:
 
 1. markdown-yaml -- valid YAML frontmatter on all notes
 2. wiki-links -- all wiki links resolve

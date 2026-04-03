@@ -9,6 +9,14 @@ model: opus
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure domain-specific behavior:
@@ -131,8 +139,8 @@ Read from the plugin's four content tiers:
 
 | Tier | Path | What It Contains |
 |------|------|------------------|
-| Methodology graph | `${CLAUDE_PLUGIN_ROOT}/methodology/` | All content — filter by `kind:` field (research/guidance/example) |
-| Reference docs | `${CLAUDE_PLUGIN_ROOT}/reference/` | WHAT — structured reference documents and dimension maps |
+| Methodology graph | `${ARSCONTEXTA_ROOT}/methodology/` | All content — filter by `kind:` field (research/guidance/example) |
+| Reference docs | `${ARSCONTEXTA_ROOT}/reference/` | WHAT — structured reference documents and dimension maps |
 
 Notes in `methodology/` are differentiated by their `kind:` frontmatter field:
 - `kind: research` — WHY: principles and cognitive science grounding (213 claims)

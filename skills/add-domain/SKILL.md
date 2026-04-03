@@ -9,6 +9,14 @@ argument-hint: "[domain name or description, e.g. 'therapy sessions' or 'creativ
 
 You are extending an existing knowledge system with a new domain. This is composition, not replacement. The new domain must coexist with existing domains while maintaining its own vocabulary, schema, and processing patterns. The shared graph (wiki links, hub MOC, description fields) connects everything.
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Your Task
 
 Add a new knowledge domain: **$ARGUMENTS**
@@ -18,20 +26,20 @@ Add a new knowledge domain: **$ARGUMENTS**
 Read these during derivation phases:
 
 **Composition rules:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/derivation-validation.md` -- Test 4 (Multi-Domain Composition) validates the pattern
-- `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` -- three-space architecture (shared across domains)
-- `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` -- coherence validation for domain config
+- `${ARSCONTEXTA_ROOT}/reference/derivation-validation.md` -- Test 4 (Multi-Domain Composition) validates the pattern
+- `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` -- three-space architecture (shared across domains)
+- `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` -- coherence validation for domain config
 
 **Domain configuration:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` -- domain-native term mapping
-- `${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md` -- pre-validated domain configurations
-- `${CLAUDE_PLUGIN_ROOT}/reference/use-case-presets.md` -- 3 presets with configurations
-- `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md` -- research backing for dimension positions
-- `${CLAUDE_PLUGIN_ROOT}/reference/failure-modes.md` -- domain vulnerability matrix
+- `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` -- domain-native term mapping
+- `${ARSCONTEXTA_ROOT}/reference/tradition-presets.md` -- pre-validated domain configurations
+- `${ARSCONTEXTA_ROOT}/reference/use-case-presets.md` -- 3 presets with configurations
+- `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md` -- research backing for dimension positions
+- `${ARSCONTEXTA_ROOT}/reference/failure-modes.md` -- domain vulnerability matrix
 
 **Validation:**
-- `${CLAUDE_PLUGIN_ROOT}/reference/kernel.yaml` -- the 12 non-negotiable primitives
-- `${CLAUDE_PLUGIN_ROOT}/reference/validate-kernel.sh` -- kernel validation script
+- `${ARSCONTEXTA_ROOT}/reference/kernel.yaml` -- the 12 non-negotiable primitives
+- `${ARSCONTEXTA_ROOT}/reference/validate-kernel.sh` -- kernel validation script
 
 ---
 
@@ -77,7 +85,7 @@ System-level dimensions are fixed by the existing system. Domain-adjustable dime
 
 ## PHASE 2: Conversation
 
-1-3 conversation turns to understand the new domain. Use AskUserQuestion for each turn.
+1-3 conversation turns to understand the new domain. Ask the user in chat for each turn.
 
 ### Opening question
 
@@ -122,12 +130,12 @@ Do NOT ask about dimensions directly. Listen for them in natural conversation.
 
 For each adjustable dimension, determine the position for the new domain:
 - User signals (highest priority)
-- Closest use-case preset from `${CLAUDE_PLUGIN_ROOT}/reference/use-case-presets.md`
+- Closest use-case preset from `${ARSCONTEXTA_ROOT}/reference/use-case-presets.md`
 - Cascade from system-level dimensions
 
 ### 3b. Build vocabulary mapping
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` for the transformation table.
+Read `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` for the transformation table.
 
 Priority order:
 1. User's own words from conversation
@@ -182,7 +190,7 @@ If any collisions are detected, resolve them before proceeding.
 
 ## PHASE 4: Check Composition Rules
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/derivation-validation.md` (Test 4: Multi-Domain Composition) for the validated composition pattern.
+Read `${ARSCONTEXTA_ROOT}/reference/derivation-validation.md` (Test 4: Multi-Domain Composition) for the validated composition pattern.
 
 Verify each composition rule:
 
@@ -212,7 +220,7 @@ The new domain's methodology guide should load only when working in that domain,
 
 ### Coherence check
 
-Run the new domain's configuration through `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md`:
+Run the new domain's configuration through `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md`:
 - Hard constraint violations between new domain config and system-level dimensions
 - Soft constraint warnings specific to the new domain
 - Cascade effects on existing domain(s)

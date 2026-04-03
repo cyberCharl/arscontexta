@@ -10,6 +10,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__
 argument-hint: "[optional: specific area to focus on, e.g. 'schema', 'processing', 'MOC structure']"
 ---
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Runtime Configuration (Step 0 — before any processing)
 
 Read these files to configure domain-specific behavior:
@@ -85,7 +93,7 @@ Locate these files (paths vary by domain vocabulary):
 
 | File Type | What To Find | Typical Locations |
 |-----------|-------------|-------------------|
-| Context file | System methodology and rules | CLAUDE.md, README.md |
+| Context file | System methodology and rules | self/domain.md, README.md |
 | Self space | Agent identity and memory | self/identity.md, self/methodology.md, self/goals.md |
 | Ops directory | Operational infrastructure | ops/derivation.md, ops/config.yaml, ops/sessions/, ops/observations/, ops/health/ |
 | Notes directory | Primary knowledge directory | {vocabulary.notes}/ (may be domain-named: reflections/, concepts/, etc.) |
@@ -283,16 +291,16 @@ Read the reference files:
 
 | Reference | What It Contains | When To Use |
 |-----------|-----------------|-------------|
-| `${CLAUDE_PLUGIN_ROOT}/reference/dimension-claim-map.md` | Which research claims inform which dimensions | Mapping friction to dimension adjustments |
-| `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` | How dimension choices create pressure on others | Cascade analysis for proposed changes |
-| `${CLAUDE_PLUGIN_ROOT}/reference/methodology.md` | Universal principles and processing pipeline | Grounding recommendations in first principles |
-| `${CLAUDE_PLUGIN_ROOT}/reference/failure-modes.md` | 10 failure modes with domain vulnerability matrix | Connecting friction to known failure patterns |
-| `${CLAUDE_PLUGIN_ROOT}/reference/tradition-presets.md` | Named points in configuration space | Alternative configurations to consider |
-| `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` | Universal-to-domain term mapping | Ensuring output uses domain vocabulary |
-| `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` | Self/notes/ops architecture and boundary rules | Three-space boundary analysis |
-| `${CLAUDE_PLUGIN_ROOT}/reference/derivation-validation.md` | Validation tests for derived systems | Post-change validation criteria |
-| `${CLAUDE_PLUGIN_ROOT}/reference/evolution-lifecycle.md` | Seed-evolve-reseed patterns, friction-driven adoption | When to evolve vs when to reseed |
-| `${CLAUDE_PLUGIN_ROOT}/reference/self-space.md` | Agent identity generation and self/ architecture | Self-space related recommendations |
+| `${ARSCONTEXTA_ROOT}/reference/dimension-claim-map.md` | Which research claims inform which dimensions | Mapping friction to dimension adjustments |
+| `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` | How dimension choices create pressure on others | Cascade analysis for proposed changes |
+| `${ARSCONTEXTA_ROOT}/reference/methodology.md` | Universal principles and processing pipeline | Grounding recommendations in first principles |
+| `${ARSCONTEXTA_ROOT}/reference/failure-modes.md` | 10 failure modes with domain vulnerability matrix | Connecting friction to known failure patterns |
+| `${ARSCONTEXTA_ROOT}/reference/tradition-presets.md` | Named points in configuration space | Alternative configurations to consider |
+| `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` | Universal-to-domain term mapping | Ensuring output uses domain vocabulary |
+| `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` | Self/notes/ops architecture and boundary rules | Three-space boundary analysis |
+| `${ARSCONTEXTA_ROOT}/reference/derivation-validation.md` | Validation tests for derived systems | Post-change validation criteria |
+| `${ARSCONTEXTA_ROOT}/reference/evolution-lifecycle.md` | Seed-evolve-reseed patterns, friction-driven adoption | When to evolve vs when to reseed |
+| `${ARSCONTEXTA_ROOT}/reference/self-space.md` | Agent identity generation and self/ architecture | Self-space related recommendations |
 
 ### Research Matching Process
 
@@ -411,7 +419,7 @@ For each recommendation, construct the full analysis:
 
 Every recommendation MUST have:
 
-1. **Specific file references** — not "update the context file" but "update CLAUDE.md, section 'Processing Pipeline', line ~150"
+1. **Specific file references** — not "update the context file" but "update self/domain.md, section 'Processing Pipeline', line ~150"
 2. **Evidence backing** — at least 2 data points (health finding + friction observation, or 2+ friction observations)
 3. **Research citation** — at least 1 specific claim from the knowledge base
 4. **Risk awareness** — what could go wrong, stated explicitly
