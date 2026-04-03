@@ -1,13 +1,13 @@
-# CLAUDE.md Generator Template
+# domain.md Generator Template
 
-When generating a CLAUDE.md for a Claude Code user, compose from these sections based on enabled features. Adapt language to the user's use case and domain.
+When generating `self/domain.md` for an OpenClaw user, compose from these sections based on enabled features. Adapt language to the user's use case and domain.
 
 ---
 
 ## Header (always include)
 
 ```markdown
-# CLAUDE.md
+# domain.md
 
 ## Philosophy
 
@@ -58,7 +58,7 @@ Before session ends:
 - Update relevant MOCs
 - Update goals (self/goals.md if enabled, ops/ if disabled)
 - Capture anything learned about methodology
-- Session capture: stop hooks save transcript to ops/sessions/ and auto-create mining tasks
+- Session capture: persist the transcript to ops/sessions/ and auto-create mining tasks
 ```
 
 ## Self Space (conditional — on for personal assistant, off for research)
@@ -137,18 +137,18 @@ When users ask about system structure, schema, or methodology:
 
 | Pattern | Route To | Fallback |
 |---------|----------|----------|
-| "How should I organize/structure..." | /arscontexta:architect | Apply methodology below |
-| "Can I add/change the schema..." | /arscontexta:architect | Edit templates directly |
-| "Research best practices for..." | /arscontexta:ask | Read bundled references |
-| "What does my system know about..." | Check ops/methodology/ directly | /arscontexta:ask for research backing |
-| "I want to add a new area/domain..." | /arscontexta:add-domain | Manual folder + template creation |
-| "What should I work on..." | /arscontexta:next | Reconcile queue + recommend |
-| "Help / what can I do..." | /arscontexta:help | Show available commands |
-| "Walk me through..." | /arscontexta:tutorial | Interactive learning |
-| "Research / learn about..." | /arscontexta:learn | Deep research with provenance |
-| "Challenge assumptions..." | /arscontexta:rethink | Triage observations/tensions |
+| "How should I organize/structure..." | `architect` | Apply methodology below |
+| "Can I add/change the schema..." | `architect` | Edit templates directly |
+| "Research best practices for..." | `ask` | Read bundled references |
+| "What does my system know about..." | Check ops/methodology/ directly | `ask` for research backing |
+| "I want to add a new area/domain..." | `add-domain` | Manual folder + template creation |
+| "What should I work on..." | `next` | Reconcile queue + recommend |
+| "Help / what can I do..." | `help` | Show available commands |
+| "Walk me through..." | `tutorial` | Interactive learning |
+| "Research / learn about..." | `learn` | Deep research with provenance |
+| "Challenge assumptions..." | `rethink` | Triage observations/tensions |
 
-If arscontexta plugin is not loaded, apply the methodology principles documented in this file.
+If the deployed skill suite is unavailable, apply the methodology principles documented in this file.
 ```
 
 ## Feature Blocks
@@ -296,16 +296,13 @@ Each {DOMAIN:note}'s Source footer links back to the inbox source. That source's
 You can extend this system yourself. Here's how:
 
 ### Building New Skills
-Create `.claude/skills/skill-name/SKILL.md` with:
+Create `self/skills/skill-name/SKILL.md` with:
 - YAML frontmatter (name, description, allowed-tools)
 - Instructions for what the skill does
 - Quality gates and output format
 
-### Building Hooks
-Create `.claude/hooks/` scripts that trigger on events:
-- SessionStart: inject context at session start
-- PostToolUse (Write): validate notes after creation
-- Stop: persist session state before exit
+### Automation TODO
+OpenClaw does not use the old hook system. Leave a TODO for future cron-based equivalents if you need automatic orientation, validation, capture, or maintenance.
 
 ### Extending Schema
 Add domain-specific YAML fields to your templates. The base fields (description, type, created) are universal. Add fields that make YOUR notes queryable for YOUR use case.
@@ -314,12 +311,12 @@ Add domain-specific YAML fields to your templates. The base fields (description,
 When a MOC exceeds ~35 notes, split it. Create sub-MOCs that link back to the parent. The hierarchy emerges from your content, not from planning.
 ```
 
-## Recently Created Skills (always include)
+## Generated Skills (always include)
 
 ```markdown
-## Recently Created Skills (Pending Activation)
+## Generated Skills
 
-Skills created during /setup are listed here until confirmed loaded. After restarting Claude Code, the SessionStart hook verifies each skill is discoverable and removes confirmed entries.
+Skills created during /setup are listed here with their current locations in `self/skills/`. If they are later exposed to the global OpenClaw skill directory via symlink, restart the gateway after deployment.
 ```
 
 ## Common Pitfalls (always include — customize per domain)
