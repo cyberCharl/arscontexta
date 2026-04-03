@@ -1,12 +1,21 @@
 ---
-name: refactor
-description: Plan vault restructuring from config changes. Compares config.yaml against derivation.md, identifies dimension shifts, shows restructuring plan, executes on approval. Triggers on "/refactor", "restructure vault".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash
-argument-hint: "[dimension|--dry-run] — focus on specific dimension or preview without approval prompt"
+name: kg-refactor
+version: 1.0.0
+description: >
+  Plan vault restructuring from configuration changes and show the migration steps. Use when config or derivation changes imply structural reorganization. NOT for: first-time setup.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-refactor/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: refactor
+# description: Plan vault restructuring from config changes. Compares config.yaml against derivation.md, identifies dimension shifts, shows restructuring plan, executes on approval. Triggers on "/refactor", "restructure vault".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+# argument-hint: "[dimension|--dry-run] — focus on specific dimension or preview without approval prompt"
 ---
 
 ## Environment

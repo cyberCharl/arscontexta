@@ -1,12 +1,21 @@
 ---
-name: tutorial
-description: Interactive walkthrough for new users. Learn by doing — each step creates real content in your vault. Three tracks (researcher, manager, personal) with a universal learning arc. Triggers on "/tutorial", "walk me through", "how do I use this".
-user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash
-context: fork
-model: opus
-version: "1.0"
-generated_from: "arscontexta-v1.6"
+name: kg-tutorial
+version: 1.0.0
+description: >
+  Walk a new user through the system by creating real content in the vault. Use for interactive onboarding across the researcher, manager, or personal tracks. NOT for: unattended batch setup.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-tutorial/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: tutorial
+# description: Interactive walkthrough for new users. Learn by doing — each step creates real content in your vault. Three tracks (researcher, manager, personal) with a universal learning arc. Triggers on "/tutorial", "walk me through", "how do I use this".
+# user-invocable: true
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+# context: fork
+# model: opus
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
 ---
 
 ## Environment

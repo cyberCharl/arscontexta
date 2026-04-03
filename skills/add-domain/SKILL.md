@@ -1,10 +1,19 @@
 ---
-name: add-domain
-description: Add a new knowledge domain to your existing system. Derives domain-specific configuration through conversation, generates domain folders, templates, and vocabulary while preserving and connecting to your existing architecture.
-context: fork
-model: opus
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion
-argument-hint: "[domain name or description, e.g. 'therapy sessions' or 'creative writing']"
+name: kg-add-domain
+version: 1.0.0
+description: >
+  Add a new knowledge domain to an existing Ars Contexta system. Use when extending a deployed graph with domain-specific folders, templates, and vocabulary while preserving shared architecture. NOT for: rebuilding the whole system from scratch (use kg-setup or kg-reseed).
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-add-domain/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: add-domain
+# description: Add a new knowledge domain to your existing system. Derives domain-specific configuration through conversation, generates domain folders, templates, and vocabulary while preserving and connecting to your existing architecture.
+# context: fork
+# model: opus
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+# argument-hint: "[domain name or description, e.g. 'therapy sessions' or 'creative writing']"
 ---
 
 You are extending an existing knowledge system with a new domain. This is composition, not replacement. The new domain must coexist with existing domains while maintaining its own vocabulary, schema, and processing patterns. The shared graph (wiki links, hub MOC, description fields) connects everything.

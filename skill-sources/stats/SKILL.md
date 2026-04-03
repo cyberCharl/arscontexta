@@ -1,13 +1,22 @@
 ---
-name: stats
-description: Show vault statistics and knowledge graph metrics. Provides a shareable snapshot of vault health, growth, and progress. Triggers on "/stats", "vault stats", "show metrics", "how big is my vault".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: sonnet
-allowed-tools: Read, Grep, Glob, Bash
-argument-hint: "[--share] — optional flag for compact shareable output"
+name: kg-stats
+version: 1.0.0
+description: >
+  Show vault statistics and graph metrics for a shareable snapshot of system state. Use when checking growth, health, or progress at a glance. NOT for: deeper diagnosis of structural issues.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-stats/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: stats
+# description: Show vault statistics and knowledge graph metrics. Provides a shareable snapshot of vault health, growth, and progress. Triggers on "/stats", "vault stats", "show metrics", "how big is my vault".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: sonnet
+# allowed-tools: Read, Grep, Glob, Bash
+# argument-hint: "[--share] — optional flag for compact shareable output"
 ---
 
 ## Environment

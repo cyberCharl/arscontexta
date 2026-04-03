@@ -1,13 +1,22 @@
 ---
-name: graph
-description: Interactive knowledge graph analysis. Routes natural language questions to graph scripts, interprets results in domain vocabulary, and suggests concrete actions. Triggers on "/graph", "/graph health", "/graph triangles", "find synthesis opportunities", "graph analysis".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: sonnet
-allowed-tools: Read, Grep, Glob, Bash
-argument-hint: "[operation] [target] — operations: health, triangles, bridges, clusters, hubs, siblings, forward, backward, query"
+name: kg-graph
+version: 1.0.0
+description: >
+  Route natural-language graph analysis requests to the graph tooling and interpret the results in domain vocabulary. Use when looking for clusters, bridges, triangles, hubs, or synthesis opportunities. NOT for: general-purpose search.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-graph/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: graph
+# description: Interactive knowledge graph analysis. Routes natural language questions to graph scripts, interprets results in domain vocabulary, and suggests concrete actions. Triggers on "/graph", "/graph health", "/graph triangles", "find synthesis opportunities", "graph analysis".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: sonnet
+# allowed-tools: Read, Grep, Glob, Bash
+# argument-hint: "[operation] [target] — operations: health, triangles, bridges, clusters, hubs, siblings, forward, backward, query"
 ---
 
 ## Environment

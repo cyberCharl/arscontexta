@@ -1,9 +1,18 @@
 ---
-name: reweave
-description: Update old notes with new connections. The backward pass that /reflect doesn't do. Revisit existing notes that predate newer related content, add connections, sharpen claims, consider splits. Triggers on "/reweave", "/reweave [note]", "update old notes", "backward connections", "revisit notes".
-user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__status
-context: fork
+name: kg-reweave
+version: 1.0.0
+description: >
+  Revisit older notes in light of newer context and add backward connections. Use when existing notes need sharpening, splits, or updated relationships. NOT for: first-pass extraction.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-reweave/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: reweave
+# description: Update old notes with new connections. The backward pass that /reflect doesn't do. Revisit existing notes that predate newer related content, add connections, sharpen claims, consider splits. Triggers on "/reweave", "/reweave [note]", "update old notes", "backward connections", "revisit notes".
+# user-invocable: true
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__status
+# context: fork
 ---
 
 ## Environment

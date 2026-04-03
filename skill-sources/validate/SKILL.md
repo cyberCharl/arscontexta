@@ -1,10 +1,19 @@
 ---
-name: validate
-description: Schema validation for notes. Checks against domain-specific templates. Validates required fields, enum values, description quality, and link health. Non-blocking — warns but doesn't prevent capture. Triggers on "/validate", "/validate [note]", "check schema", "validate note", "validate all".
-user-invocable: true
-allowed-tools: Read, Grep, Glob
-context: fork
-model: sonnet
+name: kg-validate
+version: 1.0.0
+description: >
+  Validate notes against domain-specific schema and basic link health rules. Use when checking note compliance without blocking capture. NOT for: full multi-category vault audits.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-validate/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: validate
+# description: Schema validation for notes. Checks against domain-specific templates. Validates required fields, enum values, description quality, and link health. Non-blocking — warns but doesn't prevent capture. Triggers on "/validate", "/validate [note]", "check schema", "validate note", "validate all".
+# user-invocable: true
+# allowed-tools: Read, Grep, Glob
+# context: fork
+# model: sonnet
 ---
 
 ## Environment

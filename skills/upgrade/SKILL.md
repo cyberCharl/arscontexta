@@ -1,12 +1,21 @@
 ---
-name: upgrade
-description: Apply plugin knowledge base updates to an existing generated system. Consults the Ars Contexta research graph for methodology improvements, proposes skill upgrades with research justification. Never auto-implements. Triggers on "/upgrade", "upgrade skills", "check for improvements", "update methodology".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: opus
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+name: kg-upgrade
+version: 1.0.0
+description: >
+  Review methodology updates from the bundled Ars Contexta knowledge base and propose upgrades for an existing deployment. Use when checking for improvements after the system has been generated. NOT for: auto-applying changes without review.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-upgrade/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: upgrade
+# description: Apply plugin knowledge base updates to an existing generated system. Consults the Ars Contexta research graph for methodology improvements, proposes skill upgrades with research justification. Never auto-implements. Triggers on "/upgrade", "upgrade skills", "check for improvements", "update methodology".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: opus
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
 ## Environment

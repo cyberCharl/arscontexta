@@ -1,9 +1,18 @@
 ---
-name: verify
-description: Combined verification — recite (description quality via cold-read prediction) + validate (schema compliance) + review (health checks). Use as a quality gate after creating notes or as periodic maintenance. Triggers on "/verify", "/verify [note]", "verify note quality", "check note health".
-user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, mcp__qmd__vector_search
-context: fork
+name: kg-verify
+version: 1.0.0
+description: >
+  Run combined verification over description quality, schema compliance, and health checks. Use as a quality gate after creating notes or during periodic maintenance. NOT for: replacing deeper architectural review.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-verify/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: verify
+# description: Combined verification — recite (description quality via cold-read prediction) + validate (schema compliance) + review (health checks). Use as a quality gate after creating notes or as periodic maintenance. Triggers on "/verify", "/verify [note]", "verify note quality", "check note health".
+# user-invocable: true
+# allowed-tools: Read, Write, Edit, Grep, Glob, mcp__qmd__vector_search
+# context: fork
 ---
 
 ## Environment

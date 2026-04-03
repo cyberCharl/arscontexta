@@ -1,11 +1,20 @@
 ---
-name: reduce
-description: Extract structured knowledge from source material. Comprehensive extraction is the default — every insight that serves the domain gets extracted. For domain-relevant sources, skip rate must be below 10%. Zero extraction from a domain-relevant source is a BUG. Triggers on "/reduce", "/reduce [file]", "extract insights", "mine this", "process this".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-allowed-tools: Read, Write, Grep, Glob, mcp__qmd__vector_search
-context: fork
+name: kg-reduce
+version: 1.0.0
+description: >
+  Extract structured knowledge from source material into claim-ready notes. Use when processing inbox material into durable graph content with high coverage. NOT for: light summaries that skip most relevant insights.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-reduce/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: reduce
+# description: Extract structured knowledge from source material. Comprehensive extraction is the default — every insight that serves the domain gets extracted. For domain-relevant sources, skip rate must be below 10%. Zero extraction from a domain-relevant source is a BUG. Triggers on "/reduce", "/reduce [file]", "extract insights", "mine this", "process this".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# allowed-tools: Read, Write, Grep, Glob, mcp__qmd__vector_search
+# context: fork
 ---
 
 ## Environment

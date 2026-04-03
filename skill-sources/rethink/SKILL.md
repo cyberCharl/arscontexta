@@ -1,9 +1,18 @@
 ---
-name: rethink
-description: Challenge system assumptions against accumulated evidence. Triages observations and tensions, detects patterns, generates proposals. The scientific method applied to knowledge systems. Triggers on "/rethink", "review observations", "challenge assumptions", "what have I learned".
-user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion
-context: fork
+name: kg-rethink
+version: 1.0.0
+description: >
+  Challenge system assumptions against accumulated evidence and generate change proposals. Use when reviewing observations, tensions, and drift in the operating model. NOT for: immediate unreviewed implementation.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-rethink/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: rethink
+# description: Challenge system assumptions against accumulated evidence. Triages observations and tensions, detects patterns, generates proposals. The scientific method applied to knowledge systems. Triggers on "/rethink", "review observations", "challenge assumptions", "what have I learned".
+# user-invocable: true
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+# context: fork
 ---
 
 ## Environment

@@ -1,12 +1,21 @@
 ---
-name: remember
-description: Capture friction as methodology notes. Three modes — explicit description, contextual (review recent corrections), session mining (scan transcripts for patterns). Triggers on "/remember", "/remember [description]".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: sonnet
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash
+name: kg-remember
+version: 1.0.0
+description: >
+  Capture friction and lessons as methodology notes. Use when explicit observations, recent corrections, or session transcripts reveal repeatable operating patterns. NOT for: changing the system architecture directly.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-remember/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: remember
+# description: Capture friction as methodology notes. Three modes — explicit description, contextual (review recent corrections), session mining (scan transcripts for patterns). Triggers on "/remember", "/remember [description]".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: sonnet
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
 ## Environment

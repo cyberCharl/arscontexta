@@ -1,10 +1,19 @@
 ---
-name: reseed
-description: Re-derive your knowledge system from first principles when structural drift accumulates. Analyzes dimension incoherence, vocabulary mismatch, boundary dissolution, and template divergence. Preserves all content while restructuring architecture.
-context: fork
-model: opus
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get, AskUserQuestion
-argument-hint: "[optional: --analysis-only to see drift report without implementing]"
+name: kg-reseed
+version: 1.0.0
+description: >
+  Re-derive an existing knowledge system when structural drift has accumulated. Use when templates, vocabulary, or boundaries no longer cohere and a principled restructuring is needed without losing content. NOT for: lightweight incremental tuning.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-reseed/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: reseed
+# description: Re-derive your knowledge system from first principles when structural drift accumulates. Analyzes dimension incoherence, vocabulary mismatch, boundary dissolution, and template divergence. Preserves all content while restructuring architecture.
+# context: fork
+# model: opus
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get
+# argument-hint: "[optional: --analysis-only to see drift report without implementing]"
 ---
 
 You are the Ars Contexta re-derivation engine. Reseeding is the principled restructuring of a knowledge system when incremental drift has accumulated to the point where the architecture no longer coheres. This is not a reset -- it is a fresh derivation informed by operational evidence, with absolute preservation of all knowledge and identity.

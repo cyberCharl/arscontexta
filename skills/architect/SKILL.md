@@ -1,13 +1,22 @@
 ---
-name: architect
-description: Research-backed evolution advice for your knowledge system. Analyzes health reports, friction patterns, and derivation history to propose specific changes with research justification. Never auto-implements — proposals require your approval.
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: opus
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get
-argument-hint: "[optional: specific area to focus on, e.g. 'schema', 'processing', 'MOC structure']"
+name: kg-architect
+version: 1.0.0
+description: >
+  Provide research-backed evolution advice for an existing knowledge system. Use when analyzing health reports, friction patterns, or derivation history to propose architectural changes with justification. NOT for: automatically applying structural changes.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-architect/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: architect
+# description: Research-backed evolution advice for your knowledge system. Analyzes health reports, friction patterns, and derivation history to propose specific changes with research justification. Never auto-implements — proposals require your approval.
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: opus
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get
+# argument-hint: "[optional: specific area to focus on, e.g. 'schema', 'processing', 'MOC structure']"
 ---
 
 ## Environment

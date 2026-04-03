@@ -1,9 +1,18 @@
 ---
-name: learn
-description: Research a topic and grow your knowledge graph. Uses Exa deep researcher, web search, or basic search to investigate topics, files results with full provenance, and chains to processing pipeline. Triggers on "/learn", "/learn [topic]", "research this", "find out about".
-user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__exa__web_search_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, WebSearch
-context: fork
+name: kg-learn
+version: 1.0.0
+description: >
+  Research a topic and grow the knowledge graph with sourced results and pipeline handoff. Use when the system needs external investigation with provenance. NOT for: purely local graph queries.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-learn/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: learn
+# description: Research a topic and grow your knowledge graph. Uses Exa deep researcher, web search, or basic search to investigate topics, files results with full provenance, and chains to processing pipeline. Triggers on "/learn", "/learn [topic]", "research this", "find out about".
+# user-invocable: true
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__exa__web_search_exa, mcp__exa__deep_researcher_start, mcp__exa__deep_researcher_check, WebSearch
+# context: fork
 ---
 
 ## Environment

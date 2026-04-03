@@ -1,10 +1,19 @@
 ---
-name: help
-description: Contextual guidance and command discovery. Three modes — narrative (first-time), contextual (mid-task), compact (quick reference). Shows available commands, active skills, and intelligent suggestions based on vault state. Triggers on "/help", "what can I do", "show commands", "how does this work".
-user-invocable: true
-allowed-tools: Read, Grep, Glob, Bash
-version: "1.0"
-generated_from: "arscontexta-v1.6"
+name: kg-help
+version: 1.0.0
+description: >
+  Provide contextual guidance and command discovery for an Ars Contexta deployment. Use when the user needs narrative onboarding, contextual suggestions, or a compact command reference. NOT for: executing maintenance or processing workflows itself.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-help/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: help
+# description: Contextual guidance and command discovery. Three modes — narrative (first-time), contextual (mid-task), compact (quick reference). Shows available commands, active skills, and intelligent suggestions based on vault state. Triggers on "/help", "what can I do", "show commands", "how does this work".
+# user-invocable: true
+# allowed-tools: Read, Grep, Glob, Bash
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
 ---
 
 ## Environment

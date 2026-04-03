@@ -1,12 +1,21 @@
 ---
-name: ralph
-description: Queue processing with fresh context per phase. Processes N tasks from the queue, spawning isolated subagents to prevent context contamination. Supports serial, parallel, batch filter, and dry run modes. Triggers on "/ralph", "/ralph N", "process queue", "run pipeline tasks".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Task
-argument-hint: "N [--parallel] [--batch id] [--type extract] [--dry-run] — N = number of tasks to process"
+name: kg-ralph
+version: 1.0.0
+description: >
+  Process queued tasks with fresh context per phase. Use when clearing the task queue serially, in parallel, or in filtered batches. NOT for: single manual note edits.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-ralph/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: ralph
+# description: Queue processing with fresh context per phase. Processes N tasks from the queue, spawning isolated subagents to prevent context contamination. Supports serial, parallel, batch filter, and dry run modes. Triggers on "/ralph", "/ralph N", "process queue", "run pipeline tasks".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# allowed-tools: Read, Write, Edit, Grep, Glob, Bash, Task
+# argument-hint: "N [--parallel] [--batch id] [--type extract] [--dry-run] — N = number of tasks to process"
 ---
 
 ## Environment

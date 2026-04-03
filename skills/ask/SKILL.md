@@ -1,12 +1,21 @@
 ---
-name: ask
-description: Query the bundled research knowledge graph for methodology guidance. Routes questions through a 3-tier knowledge base — WHY (research claims), HOW (guidance docs), WHAT IT LOOKS LIKE (domain examples) — plus structured reference documents. Returns research-backed answers grounded in specific claims with practical application to the user's system. Triggers on "/ask", "/ask [question]", "why does my system...", "how should I...".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-context: fork
-model: opus
-allowed-tools: Read, Grep, Glob, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get
-argument-hint: "[question about knowledge systems or methodology]"
+name: kg-ask
+version: 1.0.0
+description: >
+  Query the bundled research knowledge graph for methodology guidance. Use when answering why or how questions about the knowledge system using research claims, guidance docs, and structured references. NOT for: editing the user's vault directly.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-ask/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: ask
+# description: Query the bundled research knowledge graph for methodology guidance. Routes questions through a 3-tier knowledge base — WHY (research claims), HOW (guidance docs), WHAT IT LOOKS LIKE (domain examples) — plus structured reference documents. Returns research-backed answers grounded in specific claims with practical application to the user's system. Triggers on "/ask", "/ask [question]", "why does my system...", "how should I...".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# context: fork
+# model: opus
+# allowed-tools: Read, Grep, Glob, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__get, mcp__qmd__multi_get
+# argument-hint: "[question about knowledge systems or methodology]"
 ---
 
 ## Environment

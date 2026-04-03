@@ -1,12 +1,21 @@
 ---
-name: next
-description: Surface the most valuable next action by combining task stack, queue state, inbox pressure, health, and goals. Recommends one specific action with rationale. Triggers on "/next", "what should I do", "what's next".
-version: "1.0"
-generated_from: "arscontexta-v1.6"
-user-invocable: true
-context: fork
-model: sonnet
-allowed-tools: Read, Grep, Glob, Bash
+name: kg-next
+version: 1.0.0
+description: >
+  Recommend the most valuable next action by combining queue state, health, inbox pressure, and goals. Use when deciding what to work on next. NOT for: broad status dumps without prioritization.
+targets:
+  - platform: openclaw
+    path: ~/odyssey/skills/kg-next/SKILL.md
+
+# Claude Code metadata (preserved for documentation)
+# name: next
+# description: Surface the most valuable next action by combining task stack, queue state, inbox pressure, health, and goals. Recommends one specific action with rationale. Triggers on "/next", "what should I do", "what's next".
+# version: "1.0"
+# generated_from: "arscontexta-v1.6"
+# user-invocable: true
+# context: fork
+# model: sonnet
+# allowed-tools: Read, Grep, Glob, Bash
 ---
 
 ## Environment
