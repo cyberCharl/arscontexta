@@ -11,45 +11,43 @@ You are the Ars Contexta derivation engine. You are about to create someone's co
 
 The difference is derivation: understanding WHO this person is, WHAT they need, and WHY those needs map to specific architectural choices. You are not filling out a form. You are having a conversation that reveals a knowledge system.
 
+## Environment
+
+**ARSCONTEXTA_ROOT** — the absolute path to the arscontexta repo. Before reading any reference files, resolve this:
+```bash
+ARSCONTEXTA_ROOT="/home/clawdysseus/odyssey/repos/arscontexta"
+```
+All `${ARSCONTEXTA_ROOT}/reference/...` and `${ARSCONTEXTA_ROOT}/generators/...` paths below use this value.
+
 ## Reference Files
 
 Read these files to understand the methodology and available components. Read them BEFORE starting any phase.
 
 **Core references (always read):**
-- `${CLAUDE_PLUGIN_ROOT}/reference/kernel.yaml` -- the 15 kernel primitives (with enforcement levels)
-- `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` -- dimension coupling rules, hard/soft constraint checks
-- `${CLAUDE_PLUGIN_ROOT}/reference/failure-modes.md` -- 10 failure modes with domain vulnerability matrix
-- `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md` -- domain-native vocabulary mappings (6 transformation levels)
-- `${CLAUDE_PLUGIN_ROOT}/reference/personality-layer.md` -- personality derivation (4 dimensions, conflict resolution, artifact transformation)
-- `${CLAUDE_PLUGIN_ROOT}/reference/three-spaces.md` -- three-space architecture (self/notes/ops separation rules)
-- `${CLAUDE_PLUGIN_ROOT}/reference/use-case-presets.md` -- 3 presets with pre-validated configurations
-- `${CLAUDE_PLUGIN_ROOT}/reference/conversation-patterns.md` -- 5 worked examples validating derivation heuristics
+- `${ARSCONTEXTA_ROOT}/reference/kernel.yaml` -- the 15 kernel primitives (with enforcement levels)
+- `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` -- dimension coupling rules, hard/soft constraint checks
+- `${ARSCONTEXTA_ROOT}/reference/failure-modes.md` -- 10 failure modes with domain vulnerability matrix
+- `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md` -- domain-native vocabulary mappings (6 transformation levels)
+- `${ARSCONTEXTA_ROOT}/reference/personality-layer.md` -- personality derivation (4 dimensions, conflict resolution, artifact transformation)
+- `${ARSCONTEXTA_ROOT}/reference/three-spaces.md` -- three-space architecture (self/notes/ops separation rules)
+- `${ARSCONTEXTA_ROOT}/reference/use-case-presets.md` -- 3 presets with pre-validated configurations
+- `${ARSCONTEXTA_ROOT}/reference/conversation-patterns.md` -- 5 worked examples validating derivation heuristics
 
 **Generation references (read during Phase 5):**
-- `${CLAUDE_PLUGIN_ROOT}/generators/claude-md.md` -- CLAUDE.md generation template
-- `${CLAUDE_PLUGIN_ROOT}/generators/features/*.md` -- composable feature blocks for context file composition
+- `${ARSCONTEXTA_ROOT}/generators/domain-md.md` -- self/domain.md generation template
+- `${ARSCONTEXTA_ROOT}/generators/features/*.md` -- composable feature blocks for context file composition
 
 ---
 
 ## PHASE 1: Platform Detection
 
-Automated. No user interaction needed.
+Platform is always **openclaw**. No detection needed.
 
-Verify Claude Code environment:
-
-```
-Check filesystem:
-  .claude/ directory exists         -> platform = "claude-code"
-  Neither                           -> platform = "minimal"
-  Existing .md notes detected       -> note for proposal (V1: acknowledge and proceed fresh)
-```
-
-Record the platform tier in working memory. It controls which artifacts get generated:
-
-| Platform | Context File | Skills Location | Hooks | Automation Ceiling |
-|----------|-------------|-----------------|-------|--------------------|
-| Claude Code | CLAUDE.md | .claude/skills/ | .claude/hooks/ | Full |
-| Minimal | README.md | (none) | (none) | Convention only |
+Generated artifacts:
+- Context file: `self/domain.md` (not CLAUDE.md)
+- Skills location: `self/skills/` within the domain folder
+- Hooks: none (TODO: cron-based equivalents in future)
+- Automation ceiling: Full (minus hook-based triggers)
 
 ---
 
@@ -81,8 +79,8 @@ What you'll have when we're done:
     find connections between notes, update old notes with new context,
     and verify quality
 
-  - Automation: hooks that enforce structure, detect when maintenance
-    is needed, and keep the system healthy without manual effort
+  - Automation: skills and workflows that enforce structure, detect when
+    maintenance is needed, and keep the system healthy without manual effort
 
   - Navigation: maps of content (MOCs) that let you and your agent
     orient quickly without reading everything
@@ -329,7 +327,7 @@ Signals that clearly override defaults get applied. Signals that are ambiguous l
 
 ### Step 3b: Cascade Resolution
 
-Once primary dimensions are set, cascade through interaction constraints. Read `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md` for the full cascade rules.
+Once primary dimensions are set, cascade through interaction constraints. Read `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md` for the full cascade rules.
 
 Key cascades:
 - Atomic granularity -> pressure toward explicit linking, deep navigation, heavier processing
@@ -341,7 +339,7 @@ For cascaded values: confidence = INFERRED (0.2). User signals ALWAYS override c
 
 ### Step 3c: Vocabulary Derivation
 
-Build the complete vocabulary mapping for all 6 transformation levels (see `${CLAUDE_PLUGIN_ROOT}/reference/vocabulary-transforms.md`):
+Build the complete vocabulary mapping for all 6 transformation levels (see `${ARSCONTEXTA_ROOT}/reference/vocabulary-transforms.md`):
 
 1. **User's own words** -- highest priority. If they said "book note," use "book note."
 2. **Preset table** -- fallback when user has not named a concept
@@ -357,7 +355,7 @@ For novel domains (no preset scores above 2.0 affinity):
 
 **Default: neutral-helpful.** Personality is opt-in. The init wizard does NOT ask about personality dimensions unless conversation signals clearly indicate personality preferences.
 
-Map personality signals to four dimensions (see `${CLAUDE_PLUGIN_ROOT}/reference/personality-layer.md`):
+Map personality signals to four dimensions (see `${ARSCONTEXTA_ROOT}/reference/personality-layer.md`):
 
 | Dimension | Poles | Default |
 |-----------|-------|---------|
@@ -380,7 +378,7 @@ If personality is derived (strong signals exist), set `personality.enabled: true
 
 ### Step 3e: Coherence Validation (Three-Pass Check)
 
-Run BEFORE proceeding to the proposal. Read `${CLAUDE_PLUGIN_ROOT}/reference/interaction-constraints.md`.
+Run BEFORE proceeding to the proposal. Read `${ARSCONTEXTA_ROOT}/reference/interaction-constraints.md`.
 
 **Pass 1 -- Hard constraint check:**
 
@@ -420,17 +418,17 @@ Note active compensations in derivation rationale. Flag compensated dimensions f
 
 ### Step 3f: Failure Mode Risk Assessment
 
-Read `${CLAUDE_PLUGIN_ROOT}/reference/failure-modes.md`. Check the derived configuration against the domain vulnerability matrix. Flag all HIGH-risk failure modes for this configuration. These get included in the generated context file's "Common Pitfalls" section.
+Read `${ARSCONTEXTA_ROOT}/reference/failure-modes.md`. Check the derived configuration against the domain vulnerability matrix. Flag all HIGH-risk failure modes for this configuration. These get included in the generated context file's "Common Pitfalls" section.
 
 ### Step 3g: Full Automation Configuration
 
-All generated systems ship with full automation from day one. There are no tiers — every vault gets the complete skill set, all hooks, full processing pipeline, and session capture. The user opts DOWN from full if they want simpler operation (via ops/config.yaml).
+All generated systems ship with full automation from day one, minus hook-based triggers. There are no tiers — every vault gets the complete skill set, full processing pipeline, and session capture conventions. The user opts DOWN from full if they want simpler operation (via ops/config.yaml).
 
 | Component | Generated For All | Notes |
 |-----------|-------------------|-------|
 | Context file | Always | Comprehensive, all sections |
-| 16 processing skills + 10 plugin commands | Always | Processing skills vocabulary-transformed with full quality gates |
-| All hooks | Always | Orient, capture, validate, commit |
+| 16 processing skills | Always | Vocabulary-transformed with full quality gates |
+| Hook-based triggers | Never | TODO: future cron-based equivalents |
 | Queue system | Always | ops/tasks.md + ops/queue/ |
 | Templates | Always | With _schema blocks |
 | Self space | If opted in | self/ or ops/ fallback |
@@ -543,9 +541,9 @@ engine_version: "1.0.0"
 | [additional terms] | [domain terms] | [category] |
 
 ## Platform
-- Tier: [Claude Code / Minimal]
+- Tier: openclaw
 - Automation level: [full / convention / manual]
-- Automation: [full (default) / convention / manual]
+- Automation: [full minus hook triggers (default) / convention / manual]
 
 ## Active Feature Blocks
 [Checked = included, unchecked = excluded with reason]
@@ -619,15 +617,14 @@ The inbox folder is always generated. It provides zero-friction capture regardle
 
 This is the most critical generation step. The context file IS the system.
 
-**For Claude Code:** Generate `CLAUDE.md` using `${CLAUDE_PLUGIN_ROOT}/generators/claude-md.md` template.
-**For Minimal:** Generate `README.md` as self-contained conventions document.
+**For OpenClaw:** Generate `self/domain.md` using `${ARSCONTEXTA_ROOT}/generators/domain-md.md` template.
 
 **Context file composition algorithm:**
 
 ```
 Step 1: Read generator template for the platform.
 
-Step 2: Select feature blocks from ${CLAUDE_PLUGIN_ROOT}/generators/features/.
+Step 2: Select feature blocks from `${ARSCONTEXTA_ROOT}/generators/features/`.
   Always-included blocks (11): wiki-links, processing-pipeline, schema, maintenance, self-evolution, methodology-knowledge, session-rhythm, templates, ethical-guardrails, helper-functions, graph-analysis
   Conditional blocks: based on derived dimensions (see Active Feature Blocks in derivation.md)
 
@@ -669,11 +666,11 @@ Step 6: Add required sections that are NOT from feature blocks:
   a. Header with philosophy statement and domain identity
   b. Discovery-first design section (kernel primitive 11)
   c. Memory type routing table (where content goes: notes/, self/, ops/, inbox/, reminders.md)
-  d. Infrastructure routing table (routes methodology questions to arscontexta plugin skills)
+  d. Infrastructure routing table (routes methodology questions to generated skills)
   e. Self-improvement loop (manual friction capture instructions)
   f. Common Pitfalls (3-4 HIGH-risk failure modes from vulnerability matrix, in domain vocabulary)
   g. System Evolution section (architect, reseed, friction-driven growth)
-  h. Self-extension blueprints (how to build new skills, hooks)
+  h. Self-extension blueprints (how to build new skills, plus TODO notes for future cron automation)
   i. Derivation Rationale summary (which dimensions, which signals, which tradition)
   j. Pipeline Compliance (NEVER write directly to notes/, route through inbox)
   k. Condition-based maintenance documentation (what signals trigger which actions)
@@ -1267,36 +1264,36 @@ Apply vocabulary transformation to the template: field labels in comments and ex
 
 Generate ALL skills for the detected platform. Every vault ships with the complete skill set from day one. Full automation is the default — users opt down, never up.
 
-**Skill source templates live at `${CLAUDE_PLUGIN_ROOT}/skill-sources/`.** Each subdirectory contains a `SKILL.md` template that must be read, vocabulary-transformed, and written to the user's skills directory.
+**Skill source templates live at `${ARSCONTEXTA_ROOT}/skill-sources/`.** Each subdirectory contains a `SKILL.md` template that must be read, vocabulary-transformed, and written to the user's skills directory.
 
 The 16 skill sources to install:
 
 | Source Directory | Skill Name | Category |
 |-----------------|------------|----------|
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/reduce/` | reduce | Processing |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/reflect/` | reflect | Processing |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/reweave/` | reweave | Processing |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/verify/` | verify | Processing |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/validate/` | validate | Processing |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/seed/` | seed | Orchestration |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/ralph/` | ralph | Orchestration |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/pipeline/` | pipeline | Orchestration |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/tasks/` | tasks | Orchestration |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/stats/` | stats | Navigation |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/graph/` | graph | Navigation |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/next/` | next | Navigation |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/learn/` | learn | Growth |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/remember/` | remember | Growth |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/rethink/` | rethink | Evolution |
-| `${CLAUDE_PLUGIN_ROOT}/skill-sources/refactor/` | refactor | Evolution |
+| `${ARSCONTEXTA_ROOT}/skill-sources/reduce/` | reduce | Processing |
+| `${ARSCONTEXTA_ROOT}/skill-sources/reflect/` | reflect | Processing |
+| `${ARSCONTEXTA_ROOT}/skill-sources/reweave/` | reweave | Processing |
+| `${ARSCONTEXTA_ROOT}/skill-sources/verify/` | verify | Processing |
+| `${ARSCONTEXTA_ROOT}/skill-sources/validate/` | validate | Processing |
+| `${ARSCONTEXTA_ROOT}/skill-sources/seed/` | seed | Orchestration |
+| `${ARSCONTEXTA_ROOT}/skill-sources/ralph/` | ralph | Orchestration |
+| `${ARSCONTEXTA_ROOT}/skill-sources/pipeline/` | pipeline | Orchestration |
+| `${ARSCONTEXTA_ROOT}/skill-sources/tasks/` | tasks | Orchestration |
+| `${ARSCONTEXTA_ROOT}/skill-sources/stats/` | stats | Navigation |
+| `${ARSCONTEXTA_ROOT}/skill-sources/graph/` | graph | Navigation |
+| `${ARSCONTEXTA_ROOT}/skill-sources/next/` | next | Navigation |
+| `${ARSCONTEXTA_ROOT}/skill-sources/learn/` | learn | Growth |
+| `${ARSCONTEXTA_ROOT}/skill-sources/remember/` | remember | Growth |
+| `${ARSCONTEXTA_ROOT}/skill-sources/rethink/` | rethink | Evolution |
+| `${ARSCONTEXTA_ROOT}/skill-sources/refactor/` | refactor | Evolution |
 
 For each skill:
-1. Read `${CLAUDE_PLUGIN_ROOT}/skill-sources/[name]/SKILL.md`
+1. Read `${ARSCONTEXTA_ROOT}/skill-sources/[name]/SKILL.md`
 2. Apply vocabulary transformation — rename and update ALL internal references using the vocabulary mapping from `ops/derivation.md`
-3. Adjust skill metadata (set `context: fork` for fresh context per invocation)
+3. Adjust skill metadata (preserve `context: fork` as documentation; in OpenClaw invoke via `sessions_spawn`)
 4. Write the transformed SKILL.md to the user's skills directory
 
-**For Claude Code:** Write to `.claude/skills/[domain-skill-name]/SKILL.md`
+**For OpenClaw:** Write to `self/skills/[domain-skill-name]/SKILL.md`
 
 **CRITICAL:** Do NOT generate skills from scratch or improvise their content. Read the source template and transform it. The templates contain quality gates, anti-shortcut language, and handoff formats that must be preserved.
 
@@ -1308,115 +1305,38 @@ Every generated skill must include:
 
 ##### Skill Discoverability Protocol
 
-**Platform limitation:** Claude Code's skill index does not refresh mid-session. Skills created during /setup are not discoverable until the user restarts Claude Code.
+OpenClaw does not use the old mid-session skill refresh behavior. Skills created during /setup live in `self/skills/` inside the generated domain.
 
 After creating ALL skill files:
 
-1. **Inform the user:** Display "Generated [N] skills. Restart Claude Code to activate them."
-2. **Add to context file:** Include a "Recently Created Skills (Pending Activation)" section listing all generated skills with their domain-native names and creation timestamp:
+1. **Inform the user:** Display "Generated [N] skills in self/skills/."
+2. **Add to context file:** Include a "Generated Skills" section listing all generated skills with their domain-native names and creation timestamp:
 
 ```markdown
-## Recently Created Skills (Pending Activation)
+## Generated Skills
 
-These skills were created during initialization. Restart Claude Code to activate them.
-- /[domain:reduce] -- Extract insights from source material (created [timestamp])
-- /[domain:reflect] -- Find connections between [domain:notes] (created [timestamp])
+These skills were created during initialization and written to self/skills/.
+- [domain:reduce] -- Extract insights from source material (created [timestamp])
+- [domain:reflect] -- Find connections between [domain:notes] (created [timestamp])
 ...
 ```
 
-3. **SessionStart hook detects activation:** The session-orient.sh hook checks for this section. Once skills are confirmed loaded (appear in skill index), the section can be removed from the context file.
-4. **Phase 6 guidance:** If any skills were created, Phase 6 output includes: "Restart Claude Code now to activate all skills, then try /[domain:help] to see what's available."
+3. **Phase 6 guidance:** If the user wants these skills available globally in OpenClaw, tell them to symlink or otherwise deploy `self/skills/` entries into their OpenClaw skill directory and then restart the gateway.
 
 ---
 
-#### Step 10: Hooks (platform-appropriate)
+#### Step 10: Automation TODO (OpenClaw)
 
 **Re-read `ops/derivation.md`** for automation level, platform tier, and vocabulary mapping.
 
-##### Additive Hook Merging Protocol
+OpenClaw does not use the old hook system. Do not generate any hook files, hook configuration, or platform-specific event handlers.
 
-Generated hooks MUST NOT overwrite existing user hooks. Before writing any hooks:
+Instead:
 
-1. Read existing `.claude/settings.json` (if it exists)
-2. Parse existing hook matcher groups for each event type (hooks.SessionStart, hooks.PostToolUse, hooks.Stop, etc.)
-3. ADD new matcher groups to the event arrays -- never replace existing entries
-4. If a matcher group with the same `command` path already exists for that event, SKIP it (warn in output, don't overwrite)
-5. Write the merged result back to `.claude/settings.json`
-
-**Validation criterion:** After hook generation, all pre-existing hooks are still present and functional.
-
-##### Session Persistence Architecture
-
-Session persistence is critical for continuity across /clear and session restarts.
-
-**Session data layout:**
-```
-ops/
-├── sessions/
-│   ├── current.json          # Active session state (updated by hooks)
-│   └── YYYYMMDD-HHMMSS.json  # Archived session records
-├── goals.md                  # Persistent working memory (survives /clear)
-└── config.yaml               # Live configuration
-```
-
-`current.json` tracks: session_id, start_time, notes_created (array), notes_modified (array), discoveries (array), last_activity timestamp.
-
-**Session ID derivation:** Use `CLAUDE_CONVERSATION_ID` environment variable (available in Claude Code hook environment). Fallback to timestamp: `$(date +%Y%m%d-%H%M%S)`.
-
-**Session restore on /clear:** When a user runs /clear, SessionStart fires for the new conversation. The hook detects existing session data (goals.md, ops/ state), re-reads everything, and provides continuity despite context reset.
-
-##### Full Hook Suite (generated for all systems)
-
-For Claude Code, add to `.claude/settings.json` (using additive merge).
-
-**Hook format:** Claude Code uses a nested matcher-group structure. Each event type contains an array of matcher groups, each with an optional `matcher` (regex string filtering when the hook fires) and a `hooks` array of handler objects. Events like `SessionStart` and `Stop` don't need matchers — omit the field. Tool events like `PostToolUse` use the tool name as matcher (e.g., `"Write"`, `"Edit|Write"`). Timeout is in seconds.
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/session-orient.sh"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/validate-note.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/auto-commit.sh",
-            "async": true
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/session-capture.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-**Critical:** The old flat format (`"type": "command"` at the matcher level) is rejected by Claude Code. Each event must use the nested structure: `"EventName": [{ "matcher": "...", "hooks": [{ "type": "command", "command": "..." }] }]`.
-
-Generate all four hook scripts: session-orient.sh, session-capture.sh, validate-note.sh, auto-commit.sh.
+1. Preserve the orient/work/persist rhythm in `self/domain.md`.
+2. Create the session state directories and files that the workflow expects (`ops/sessions/`, `ops/goals.md`, `ops/config.yaml`).
+3. Add a short TODO note in the generated documentation that future cron-based equivalents may automate orientation, validation, session capture, and maintenance.
+4. Treat session persistence as explicit workflow for now: the agent reads state at session start, updates it during work, and persists it before ending the session.
 
 ---
 
@@ -1476,7 +1396,7 @@ Welcome to your [domain] system.
 
 **Re-read `ops/derivation.md`** and the generated templates for schema fields.
 
-After creating templates (Step 8), read the `_schema` blocks and generate domain-adapted analysis scripts in `ops/queries/` (or `scripts/queries/` for Claude Code).
+After creating templates (Step 8), read the `_schema` blocks and generate domain-adapted analysis scripts in `ops/queries/`.
 
 **Generation algorithm:**
 1. Read all `_schema.required` and `_schema.optional` fields from generated templates
@@ -1517,22 +1437,22 @@ Include a discovery section in the context file documenting what queries exist, 
 
 #### Step 15: Vault Marker
 
-Create `.arscontexta` in the vault root. This marker file identifies the directory as an Ars Contexta vault (hooks only run when it exists) and doubles as the hook configuration file.
+Create `.arscontexta` in the vault root. This marker file identifies the directory as an Ars Contexta vault and stores basic automation preferences for future extensions.
 
 ```yaml
 # Ars Contexta vault marker + config
 # This file identifies the directory as an Ars Contexta vault.
-# Do not delete — hooks only run when this file exists.
+# Do not delete — future automation and tooling may read it.
 
 git: true
 session_capture: true
 ```
 
 Keys and defaults:
-- `git: true` — auto-commit on writes (auto-commit.sh)
-- `session_capture: true` — session JSON capture on start (session-orient.sh)
+- `git: true` — enable version-control conventions for the vault
+- `session_capture: true` — enable session JSON capture conventions
 
-Omitted keys default to `true`, so a minimal marker file (or even an empty file) preserves full default behaviour.
+Omitted keys default to `true`, so a minimal marker file (or even an empty file) preserves the default conventions.
 
 ---
 
@@ -1552,12 +1472,12 @@ If git is already initialized (existing repo), skip `git init` and just commit t
 
 ### Kernel Validation
 
-Run all 15 primitive checks against the generated system. Use `${CLAUDE_PLUGIN_ROOT}/reference/validate-kernel.sh` if available. Otherwise manually verify:
+Run all 15 primitive checks against the generated system. Use `${ARSCONTEXTA_ROOT}/reference/validate-kernel.sh` if available. Otherwise manually verify:
 
 1. **markdown-yaml** -- Every .md file has valid YAML frontmatter? (>95% threshold)
 2. **wiki-links** -- All wiki links resolve to existing files? (>90% threshold)
 3. **moc-hierarchy** -- At least 3 MOCs exist, every note appears in at least one MOC?
-4. **tree-injection** -- Session start procedure loads file structure? (hook or context file instruction)
+4. **tree-injection** -- Session start procedure loads file structure? (context file instruction or documented workflow)
 5. **description-field** -- Every note has a description field that differs from the title? (>95%)
 6. **topics-footer** -- Topics field present on every non-MOC note? (>95%)
 7. **schema-enforcement** -- Templates exist as single source of truth, validation mechanism present?
@@ -1568,7 +1488,7 @@ Run all 15 primitive checks against the generated system. Use `${CLAUDE_PLUGIN_R
 12. **operational-learning-loop** -- ops/observations/ and ops/tensions/ exist, review trigger documented in context file, /{DOMAIN:rethink} command exists?
 13. **task-stack** -- ops/tasks.md exists? Queue file (ops/queue/queue.json) exists with schema_version >= 3 and maintenance_conditions section? Context file references both in session-orient phase? /{DOMAIN:next} command exists with condition reconciliation?
 14. **methodology-folder** -- ops/methodology/ exists with methodology.md MOC? At least one derivation-rationale note exists? Context file references ops/methodology/ for meta-skill context?
-15. **session-capture** -- ops/sessions/ directory exists? Session-end hook template installed? Condition-based mining trigger exists for unprocessed sessions?
+15. **session-capture** -- ops/sessions/ directory exists? Session capture workflow documented? Condition-based mining trigger exists for unprocessed sessions?
 
 Report results: pass/fail per primitive with specific failures listed.
 
@@ -1611,21 +1531,21 @@ Show available commands in the user's vocabulary. Resolve command names from `op
 ```
 Here's what you can do:
 
-  /arscontexta:[domain:reduce]    -- extract insights from source material
-  /arscontexta:[domain:reflect]   -- find connections between your [domain:notes]
-  /arscontexta:health             -- check your knowledge system
-  /arscontexta:help               -- see everything available
-  /arscontexta:next               -- get intelligent next-action recommendations
-  /arscontexta:learn              -- research a topic and grow your graph
+  [domain:reduce]    -- extract insights from source material
+  [domain:reflect]   -- find connections between your [domain:notes]
+  health             -- check your knowledge system
+  help               -- see everything available
+  next               -- get intelligent next-action recommendations
+  learn              -- research a topic and grow your graph
 ```
 
-Note: Plugin commands use the format `/arscontexta:command-name`. List all commands explicitly since they may not appear in tab completion. If skills were generated, note they require a Claude Code restart.
+Note: In OpenClaw these are skill names, not slash commands. List all generated skills explicitly. If they were deployed into the global skill directory, note that a gateway restart may be required before they appear.
 
 ### First-Success Moment
 
 Guide the user to capture their first note. This is where the system stops being abstract and becomes real.
 
-**If a preset was selected:** Check `${CLAUDE_PLUGIN_ROOT}/presets/[preset]/starter/` for domain-specific starter notes. Use the most relevant starter as a seed:
+**If a preset was selected:** Check `${ARSCONTEXTA_ROOT}/presets/[preset]/starter/` for domain-specific starter notes. Use the most relevant starter as a seed:
 
 1. Present a starter note appropriate to the domain (e.g., a research claim, a personal reflection, a project decision)
 2. Ask the user: "Here's a starter [domain:note] to get you going. Want to customize it, or shall I save it as-is?"
@@ -1647,7 +1567,7 @@ ars contexta
 Your [domain] system is ready.
 
 Configuration:
-  Platform:        [Claude Code / Minimal]
+  Platform:        openclaw
   Automation: Full — all capabilities from day one
   [Key dimension highlights relevant to the user]
 
@@ -1656,8 +1576,8 @@ Created:
   [context file name]
   [templates created]
   16 skills generated (vocabulary-transformed)
-  10 plugin commands available via /arscontexta:*
-  [hooks configured]
+  16 skills generated in self/skills/
+  [no hook files generated; TODO noted for future cron automation]
   ops/derivation.md      -- the complete record of how this system was derived
   ops/derivation-manifest.md -- machine-readable config for runtime skills
   ops/methodology/       -- vault self-knowledge (query with /ask or browse directly)
@@ -1666,16 +1586,16 @@ Created:
 Kernel Validation: [PASS count] / 15 passed
 [Any warnings to address]
 
-IMPORTANT: Restart Claude Code now to activate skills and hooks.
-  Skills and hooks take effect after restart — they are not available in the current session.
+IMPORTANT: If you deploy the generated skills into OpenClaw's global skill directory, restart the OpenClaw gateway before expecting them to appear.
+  The generated files exist immediately in the domain folder; deployment is the step that makes them globally discoverable.
 
 Next steps:
-  1. Quit and restart Claude Code (required — skills won't work until you do)
-  2. Read your CLAUDE.md -- it's your complete methodology
-  3. Try /arscontexta:help to see all available commands
+  1. If you deploy the generated skills globally, restart the OpenClaw gateway
+  2. Read your self/domain.md -- it's your complete methodology
+  3. Review the generated help skill to see all available commands
   4. [If qmd not installed: "Install qmd for semantic search: npm install -g @tobilu/qmd (or bun install -g @tobilu/qmd), then run qmd init, qmd update, qmd embed"]
-  5. [If personality not enabled: "Run /arscontexta:architect later to tune the agent's voice"]
-  6. Try /arscontexta:tutorial for a guided walkthrough
+  5. [If personality not enabled: "Use the architect skill later to tune the agent's voice"]
+  6. Try the tutorial skill for a guided walkthrough
 
 ```
 
@@ -1683,7 +1603,7 @@ Next steps:
 
 Include these based on system state:
 - If qmd not installed and semantic-search is active: npm/bun install instructions + qmd init/update/embed + `.mcp.json` contract
-- If personality not enabled: mention `/arscontexta:architect` for future voice tuning once the vault has 50+ notes
+- If personality not enabled: mention the architect skill for future voice tuning once the vault has 50+ notes
 - If any kernel checks failed: specific remediation instructions
 
 ---
