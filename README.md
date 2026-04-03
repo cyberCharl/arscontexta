@@ -2,6 +2,10 @@
 
 **A second brain for your agent.**
 
+## OpenClaw Adaptation
+
+This fork also ships an OpenClaw-native skill suite. See `OPENCLAW.md` for the platform mapping, deployment flow, and skill reference.
+
 A Claude Code plugin that generates complete knowledge systems from conversation.
 You describe how you think and work. The engine derives a cognitive architecture
 -- folder structure, context files, processing pipeline, hooks, navigation maps,
@@ -269,7 +273,6 @@ Keep qmd MCP configuration and tool preapproval in `.mcp.json`.
 
 ```
 arscontexta/
-|-- .claude-plugin/
 |   |-- plugin.json              # Plugin manifest
 |   +-- marketplace.json         # Marketplace listing
 |-- skills/                      # 10 plugin-level commands
@@ -295,7 +298,7 @@ arscontexta/
 |   |-- hooks.json               # Hook configuration
 |   +-- scripts/                 # Hook implementations
 |-- generators/
-|   |-- claude-md.md             # CLAUDE.md template
+|   |-- domain-md.md             # self/domain.md template
 |   +-- features/                # 17 composable feature blocks
 |-- methodology/                 # 249 research claims
 |-- reference/                   # Core reference documents

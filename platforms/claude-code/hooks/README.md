@@ -92,7 +92,7 @@ Both use the same nested matcher-group format. Each event type contains an array
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-orient.sh",
+            "command": "${PLUGIN_ROOT}/hooks/scripts/session-orient.sh",
             "timeout": 10
           }
         ]
@@ -104,7 +104,7 @@ Both use the same nested matcher-group format. Each event type contains an array
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/validate-note.sh",
+            "command": "${PLUGIN_ROOT}/hooks/scripts/validate-note.sh",
             "timeout": 5
           }
         ]
@@ -115,7 +115,7 @@ Both use the same nested matcher-group format. Each event type contains an array
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-persist.sh",
+            "command": "${PLUGIN_ROOT}/hooks/scripts/session-persist.sh",
             "timeout": 15
           }
         ]

@@ -14,7 +14,7 @@ platform: shared
 name: {vocabulary.rethink}
 description: Challenge system assumptions against accumulated evidence. Triages observations and tensions, detects patterns, generates proposals. The scientific method applied to knowledge systems. Triggers on "/{vocabulary.rethink}", "review observations", "challenge assumptions", "what have I learned".
 user-invocable: true
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 context: fork
 model: opus
 generated_from: "arscontexta-{plugin_version}"
@@ -138,7 +138,7 @@ Present the full triage to the user before executing any changes:
     [filename] — [title] — [why more evidence needed]
 ```
 
-Use AskUserQuestion: "Review the triage above. Approve all, or list items to reclassify (e.g., 'keep obs-003 pending, promote obs-007 instead')."
+Ask the user in chat: "Review the triage above. Approve all, or list items to reclassify (e.g., 'keep obs-003 pending, promote obs-007 instead')."
 
 **Wait for user confirmation before proceeding to 1d.** Do not execute triage without approval.
 
@@ -399,7 +399,7 @@ If 10+ pending observations or 5+ pending tensions remain after triage AND patte
 
 ### User Approval Interaction
 
-Use AskUserQuestion: "Which proposals should I implement? (all / none / list numbers, e.g. '1, 3'). You can also ask me to modify a proposal before deciding."
+Ask the user in chat: "Which proposals should I implement? (all / none / list numbers, e.g. '1, 3'). You can also ask me to modify a proposal before deciding."
 
 **Handle each response:**
 
